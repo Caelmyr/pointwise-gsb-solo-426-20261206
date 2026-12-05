@@ -1,0 +1,273 @@
+{
+  "mode": "recovery",
+  "mass": 2,
+  "speed": 4,
+  "lock": false,
+  "rod": 6,
+  "ratings": {
+    "left": {
+      "lo": [
+        3,
+        4
+      ],
+      "hi": [
+        5,
+        2
+      ]
+    },
+    "right": {
+      "lo": [
+        7,
+        2
+      ],
+      "hi": [
+        8,
+        1
+      ]
+    }
+  },
+  "t": [
+    14,
+    1
+  ],
+  "carts": [
+    {
+      "tag": "A",
+      "mass": 1,
+      "x": [
+        -4,
+        1
+      ],
+      "v": [
+        0,
+        1
+      ],
+      "dock": "left"
+    },
+    {
+      "tag": "B",
+      "mass": 1,
+      "x": [
+        20,
+        1
+      ],
+      "v": [
+        0,
+        1
+      ],
+      "dock": "right"
+    },
+    {
+      "tag": "C",
+      "mass": 2,
+      "x": [
+        20,
+        1
+      ],
+      "v": [
+        0,
+        1
+      ],
+      "dock": "right"
+    }
+  ],
+  "events": [
+    {
+      "time": [
+        1,
+        1
+      ],
+      "kind": "collision",
+      "tag": "A|B|C",
+      "x": {
+        "A": [
+          4,
+          1
+        ],
+        "B": [
+          4,
+          1
+        ],
+        "C": [
+          10,
+          1
+        ]
+      },
+      "carts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "pre": {
+        "A": [
+          4,
+          1
+        ],
+        "B": [
+          0,
+          1
+        ],
+        "C": [
+          0,
+          1
+        ]
+      },
+      "post": {
+        "A": [
+          -2,
+          1
+        ],
+        "B": [
+          2,
+          1
+        ],
+        "C": [
+          2,
+          1
+        ]
+      },
+      "joints": [
+        {
+          "pair": "A|B",
+          "rod": false,
+          "impulse": [
+            6,
+            1
+          ],
+          "closing": [
+            4,
+            1
+          ],
+          "separation": [
+            4,
+            1
+          ]
+        },
+        {
+          "pair": "B|C",
+          "rod": true,
+          "impulse": [
+            4,
+            1
+          ],
+          "closing": [
+            0,
+            1
+          ],
+          "separation": [
+            0,
+            1
+          ]
+        }
+      ]
+    },
+    {
+      "time": [
+        5,
+        1
+      ],
+      "kind": "left",
+      "tag": "A",
+      "x": [
+        -4,
+        1
+      ],
+      "impulse": null,
+      "v": [
+        -2,
+        1
+      ],
+      "energy": [
+        2,
+        1
+      ]
+    },
+    {
+      "time": [
+        6,
+        1
+      ],
+      "kind": "right",
+      "tag": "C",
+      "x": [
+        20,
+        1
+      ],
+      "impulse": null,
+      "v": [
+        2,
+        1
+      ],
+      "energy": [
+        4,
+        1
+      ]
+    },
+    {
+      "time": [
+        9,
+        1
+      ],
+      "kind": "right",
+      "tag": "B",
+      "x": [
+        20,
+        1
+      ],
+      "impulse": null,
+      "v": [
+        2,
+        1
+      ],
+      "energy": [
+        2,
+        1
+      ]
+    }
+  ],
+  "real": true,
+  "gates": {
+    "left": {
+      "time": [
+        5,
+        1
+      ],
+      "kind": "left",
+      "tag": "A",
+      "x": [
+        -4,
+        1
+      ],
+      "impulse": null,
+      "v": [
+        -2,
+        1
+      ],
+      "energy": [
+        2,
+        1
+      ]
+    },
+    "right": {
+      "time": [
+        6,
+        1
+      ],
+      "kind": "right",
+      "tag": "C",
+      "x": [
+        20,
+        1
+      ],
+      "impulse": null,
+      "v": [
+        2,
+        1
+      ],
+      "energy": [
+        4,
+        1
+      ]
+    }
+  }
+}

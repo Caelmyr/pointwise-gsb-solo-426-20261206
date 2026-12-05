@@ -1,11 +1,22 @@
 <!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Impulse Siding</title><link rel="stylesheet" href="style.css"></head>
-<body><main><header><div><p class="code">MOTION LAB / IS-01</p><h1>Impulse Siding</h1></div><p>Release the original carts, follow their contacts, and inspect the load at the receiving gate.</p></header>
-<section class="panel rail"><div class="heading"><h2>Test rail</h2><output id="time">Time 0 / 14</output></div>
-<div id="track"><div class="rail-line"></div><div id="carts"></div></div><div class="ticks"><span>−4 · Left stop</span><span>0</span><span>4</span><span>10</span><span>20 · Right gate</span></div>
+<body><main><header><div><p class="code">MOTION LAB / IS-01 · IS-02</p><h1>Impulse Siding</h1></div><p>Release the original carts, follow their contacts, and inspect the load at the receiving gate. IS-02 adds the double-end strut recovery shift.</p></header>
+<section class="panel rail"><div class="heading"><h2>Test rail</h2><div class="line"><label>Bench mode<select id="mode"><option value="original">IS-01 original bench</option><option value="recovery">IS-02 double-end recovery</option></select></label><output id="time">Time 0 / 14</output></div></div>
+<div id="track"><div class="rail-line"></div><div id="carts"></div><div id="rods"></div></div><div class="ticks"><span>−4 · Left stop</span><span>0</span><span>4</span><span>10</span><span>20 · Right gate</span></div>
 <div class="line"><button id="step" class="primary">Advance 1 unit</button><button id="finish">Finish run</button><p id="status" role="status">Cars staged on the rail.</p></div></section>
-<div class="grid"><section class="panel"><h2>Fit the rail</h2><div class="line"><label>Original C mass<select id="mass"><option>2</option><option>3</option></select></label><label>Release A speed<select id="speed"><option>2</option><option>3</option><option selected>4</option></select></label><label>A–B connector<select id="lock"><option value="false">Separate carts</option><option value="true">Lock on contact</option></select></label><button id="fit">Stage original carts</button></div><h3>Original movements</h3><ol id="events"></ol></section>
-<section class="panel"><h2>C receiving gate</h2><div id="dock">Awaiting original C.</div><div class="line"><button id="archive">Archive rail slip</button><label>Export view<select id="view"><option value="current">Current run</option></select></label></div>
+<div class="grid">
+<section class="panel" data-bench="original"><h2>Fit the rail</h2><div class="line"><label>Original C mass<select id="mass"><option>2</option><option>3</option></select></label><label>Release A speed<select id="speed"><option>2</option><option>3</option><option selected>4</option></select></label><label>A–B connector<select id="lock"><option value="false">Separate carts</option><option value="true">Lock on contact</option></select></label><button id="fit">Stage original carts</button></div><h3>Original movements</h3><ol id="events"></ol></section>
+<section class="panel" data-bench="original"><h2>C receiving gate</h2><div id="dock">Awaiting original C.</div><div class="line"><button id="archive">Archive rail slip</button><label>Export view<select id="view"><option value="current">Current run</option></select></label></div>
 <div class="line"><button id="png-a">Gate A PNG</button><button id="png-b">Gate B PNG</button><button id="csv">Rail CSV</button><button id="slip">Slip JSON</button></div>
-<div class="line"><button id="save">Save shift</button><label class="file">Open shift<input type="file" id="open" accept=".json"></label><label class="file">Verify observations<input type="file" id="verify" accept=".json"></label></div><p id="audit" role="status"></p></section></div>
+<div class="line"><button id="save">Save shift</button><label class="file">Open shift<input type="file" id="open" accept=".json"></label><label class="file">Verify observations<input type="file" id="verify" accept=".json"></label></div><p id="audit" role="status"></p></section>
+<section class="panel" data-bench="recovery"><h2>IS-02 双端回收 · 选杆与开跑</h2>
+<div class="line"><label>左站区间下限<input id="r-left-lo" value="3/4" inputmode="numeric"></label><label>左站区间上限<input id="r-left-hi" value="5/2" inputmode="numeric"></label><label>右站区间下限<input id="r-right-lo" value="7/2" inputmode="numeric"></label><label>右站区间上限<input id="r-right-hi" value="8" inputmode="numeric"></label></div>
+<div class="line"><button id="r-choose" class="primary">预看两档并选杆</button><button id="r-stage">按所选杆开单装杆</button><span id="r-choice" role="status"></span></div>
+<h3>两档预看（不进真史）</h3><ol id="r-previews"></ol>
+<h3>本班实跑 ledger</h3><ol id="r-events"></ol></section>
+<section class="panel" data-bench="recovery"><h2>双端接收器与回收台</h2><div id="r-dock">尚未开跑。</div>
+<div class="line"><button id="r-finishview">看双端实到与动能</button><button id="r-save">Save shift（本班）</button><label class="file">Open shift<input type="file" id="r-open" accept=".json"></label></div>
+<div class="line"><button id="r-csv">分数时刻 CSV</button><button id="r-json">同时碰撞与双端 JSON</button><button id="r-bench">回收台重放并判票</button><label class="file">导入实跑票<input type="file" id="r-ticket" accept=".json"></label></div>
+<p id="r-audit" role="status"></p></section>
+</div>
 </main><script type="module" src="src/app.mjs"></script></body></html>

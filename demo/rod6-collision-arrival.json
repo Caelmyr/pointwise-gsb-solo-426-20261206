@@ -1,0 +1,172 @@
+{
+  "schema": "impulse-siding-recovery@1",
+  "fitting": {
+    "rod": 6,
+    "rod_gap": [
+      0,
+      1
+    ],
+    "release": 4,
+    "masses": {
+      "A": 1,
+      "B": 1,
+      "C": 2
+    },
+    "original_positions": {
+      "A": [
+        0,
+        1
+      ],
+      "B": [
+        4,
+        1
+      ],
+      "C": [
+        10,
+        1
+      ]
+    },
+    "stations": {
+      "left": -4,
+      "right": 20
+    }
+  },
+  "collisions": [
+    {
+      "time": [
+        1,
+        1
+      ],
+      "simultaneous_carts": [
+        "A",
+        "B",
+        "C"
+      ],
+      "pre": {
+        "A": [
+          4,
+          1
+        ],
+        "B": [
+          0,
+          1
+        ],
+        "C": [
+          0,
+          1
+        ]
+      },
+      "post": {
+        "A": [
+          -2,
+          1
+        ],
+        "B": [
+          2,
+          1
+        ],
+        "C": [
+          2,
+          1
+        ]
+      },
+      "joints": [
+        {
+          "joint": "A|B",
+          "strut": false,
+          "impulse": [
+            6,
+            1
+          ],
+          "closing": [
+            4,
+            1
+          ],
+          "separation": [
+            4,
+            1
+          ]
+        },
+        {
+          "joint": "B|C",
+          "strut": true,
+          "impulse": [
+            4,
+            1
+          ],
+          "closing": [
+            0,
+            1
+          ],
+          "separation": [
+            0,
+            1
+          ]
+        }
+      ]
+    }
+  ],
+  "arrivals": {
+    "left": {
+      "tag": "A",
+      "time": [
+        5,
+        1
+      ],
+      "x": [
+        -4,
+        1
+      ],
+      "incoming_velocity": [
+        -2,
+        1
+      ],
+      "recoverable_energy": [
+        2,
+        1
+      ]
+    },
+    "right": {
+      "tag": "C",
+      "time": [
+        6,
+        1
+      ],
+      "x": [
+        20,
+        1
+      ],
+      "incoming_velocity": [
+        2,
+        1
+      ],
+      "recoverable_energy": [
+        4,
+        1
+      ]
+    }
+  },
+  "real": true,
+  "ratings": {
+    "left": {
+      "lo": [
+        3,
+        4
+      ],
+      "hi": [
+        5,
+        2
+      ]
+    },
+    "right": {
+      "lo": [
+        7,
+        2
+      ],
+      "hi": [
+        8,
+        1
+      ]
+    }
+  }
+}

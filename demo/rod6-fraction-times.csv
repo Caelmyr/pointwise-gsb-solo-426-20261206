@@ -1,0 +1,6 @@
+time,kind,joint,rod,tag,position,impulse,closing_speed,separation_speed,incoming_velocity,recoverable_energy
+1,collision,A|B,no,,4,6,4,4,,
+1,collision,B|C,yes,,4,4,0,0,,
+5,left,,,A,-4,,,,-2,2
+6,right,,,C,20,,,,2,4
+9,right,,,B,20,,,,2,2
