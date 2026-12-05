@@ -1,0 +1,11 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Impulse Siding</title><link rel="stylesheet" href="style.css"></head>
+<body><main><header><div><p class="code">MOTION LAB / IS-01</p><h1>Impulse Siding</h1></div><p>Release the original carts, follow their contacts, and inspect the load at the receiving gate.</p></header>
+<section class="panel rail"><div class="heading"><h2>Test rail</h2><output id="time">Time 0 / 14</output></div>
+<div id="track"><div class="rail-line"></div><div id="carts"></div></div><div class="ticks"><span>−4 · Left stop</span><span>0</span><span>4</span><span>10</span><span>20 · Right gate</span></div>
+<div class="line"><button id="step" class="primary">Advance 1 unit</button><button id="finish">Finish run</button><p id="status" role="status">Cars staged on the rail.</p></div></section>
+<div class="grid"><section class="panel"><h2>Fit the rail</h2><div class="line"><label>Original C mass<select id="mass"><option>2</option><option>3</option></select></label><label>Release A speed<select id="speed"><option>2</option><option>3</option><option selected>4</option></select></label><label>A–B connector<select id="lock"><option value="false">Separate carts</option><option value="true">Lock on contact</option></select></label><button id="fit">Stage original carts</button></div><h3>Original movements</h3><ol id="events"></ol></section>
+<section class="panel"><h2>C receiving gate</h2><div id="dock">Awaiting original C.</div><div class="line"><button id="archive">Archive rail slip</button><label>Export view<select id="view"><option value="current">Current run</option></select></label></div>
+<div class="line"><button id="png-a">Gate A PNG</button><button id="png-b">Gate B PNG</button><button id="csv">Rail CSV</button><button id="slip">Slip JSON</button></div>
+<div class="line"><button id="save">Save shift</button><label class="file">Open shift<input type="file" id="open" accept=".json"></label><label class="file">Verify observations<input type="file" id="verify" accept=".json"></label></div><p id="audit" role="status"></p></section></div>
+</main><script type="module" src="src/app.mjs"></script></body></html>
